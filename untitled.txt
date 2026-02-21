@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>HackQtx Earning App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  text-align:center;
+  color:white;
+  margin:0;
+  padding:20px;
+}
+.container{
+  max-width:400px;
+  margin:auto;
+}
+.card{
+  background:#1e1e1e;
+  padding:15px;
+  margin:15px 0;
+  border-radius:15px;
+  box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:#00c853;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{
+  background:#00b342;
+}
+h2{
+  margin-bottom:5px;
+}
+.refbox{
+  background:#111;
+  padding:10px;
+  border-radius:10px;
+  font-size:14px;
+  word-break:break-all;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>💰 HackQtx Earning App</h2>
+
+<div class="card">
+  <p id="username"></p>
+  <h3>🪙 Coins: <span id="coins">0</span></h3>
+</div>
+
+<div class="card">
+  <button onclick="dailyReward()">🎁 Daily Reward (+10)</button>
+  <button onclick="watchAd()">📺 Watch Ad (+20)</button>
+</div>
+
+<div class="card">
+  <h3>👥 Referral System</h3>
+  <div class="refbox" id="refLink"></div>
+</div>
+
+<div class="card">
+  <button onclick="withdraw()">💸 Withdraw (Min 1000 Coins)</button>
+</div>
+
+</div>
+
+<script>
+let tg = window.Telegram.WebApp;
+tg.expand();
+
+let user = tg.initDataUnsafe.user;
+
+let username = user ? user.first_name : "Guest";
+let userId = user ? user.id : "0";
+
+document.getElementById("username").innerHTML = "Welcome, " + username;
+
+// Load Coins
+let coins = localStorage.getItem("coins");
+if(!coins){
+  coins = 0;
+}
+document.getElementById("coins").innerText = coins;
+
+// Daily Reward
+function dailyReward(){
+  coins = parseInt(coins) + 10;
+  localStorage.setItem("coins", coins);
+  document.getElementById("coins").innerText = coins;
+  alert("🎉 Daily reward added!");
+}
+
+// Watch Ad (Demo Reward)
+function watchAd(){
+  coins = parseInt(coins) + 20;
+  localStorage.setItem("coins", coins);
+  document.getElementById("coins").innerText = coins;
+  alert("📺 Ad reward added!");
+}
+
+// Withdraw System (Demo)
+function withdraw(){
+  if(coins >= 1000){
+    alert("✅ Withdraw request sent!");
+    coins = 0;
+    localStorage.setItem("coins", coins);
+    document.getElementById("coins").innerText = coins;
+  }else{
+    alert("❌ Minimum 1000 coins required!");
+  }
+}
+
+// Referral Link
+let botUsername = "HackQtxSignal_bot";
+let referralLink = "https://t.me/" + botUsername + "?start=" + userId;
+document.getElementById("refLink").innerText = referralLink;
+
+</script>
+
+</body>
+</html>
